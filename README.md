@@ -1,4 +1,9 @@
-### Under Construction 🏗 Not Authoritative
+## Under Construction 🏗 Preliminary Restriction Map — Not Authoritative
+
+> **Epistemic & Scope Disclaimer (`RFC-019`):** This repository (`Borealiscodes/Spherepop-proof-attempt`) is a **preliminary restriction map**, not a completed formal proof suite. It partitions discrete rewriting obligations (`Lean 4`, `Coq`, `Isabelle/HOL`) from continuous numerical tools (`Julia`) and bounded integer execution (`Rust`, `g8t.is`), refusing to force incompatible domains to glue together.
+> * **Unexecuted Stubs:** All `.lean`, `.v`, `.thy`, and `.py` files here are currently **unrun in GitHub CI** and represent lightweight discrete integer ($\mathbb{Z}^n$) toy models—not full `Mathlib` or `Flocq` mechanizations of Flyxion's *Beyond Parentheses* (December 2026).
+> * **Anti-Sycophancy & Mechanics-First Rule:** LLM-generated scaffolding in `RFC/` is non-binding directional drafting; speculative jargon is stripped in favor of falsifiable mechanics, explicit seam obstructions, and kernel-checked exit codes.
+
 
 # Spherepop Verification & Proof-Obligation Resolution (`Borealiscodes/spherepop`)
 
