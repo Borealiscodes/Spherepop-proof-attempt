@@ -1,3 +1,5 @@
+### Under Construction 🏗  Not Authoritative 
+
 # Spherepop Verification & Proof-Obligation Resolution (`spherepop`)
 
 > *"Computation is not the transformation of state, but the irreversible growth of an admissible history."*
