@@ -29,21 +29,22 @@ jobs:
       - name: Run SPHIST/1 SHA-256 & Meld Auditor
         run: python3 scripts/verify_sphist_parity.py
 
-  lean4-pure-init:
+    lean4-pure-init:
     name: Lean 4 Pure-Init Stubs (No Mathlib)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Install Lean 4 Binary (v4.14.0)
-        run: |
-          wget -q https://github.com
-          tar --use-compress-program=unzstd -xf lean-4.14.0-linux.tar.zst
-          sudo mv lean-4.14.0-linux /opt/lean4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          lean-version: leanprover/lean4:v4.14.0
       - name: Typecheck Pure-Init Lean Files (Zero Sorry Check)
         run: |
-          /opt/lean4/bin/lean proofs/SpherepopObligations.lean
-          /opt/lean4/bin/lean RFC/RFC0014NonInjectivity.lean
+          lean proofs/SpherepopObligations.lean
+          lean RFC/RFC0014NonInjectivity.lean
           ! grep -rnE '\b(sorry|admit)\b' proofs/ RFC/*.lean
 
   coq-stdlib:
