@@ -61,7 +61,7 @@ Module RFC0014.
     (which equal `(z_i - z̄) - (z_j - z̄)` in Aitchison CLR) are strictly invariant
     under uniform shifts `z ↦ z + c · 1`.
   *)
-  Theorem pairwiseDiff_shift_invariant :
+    Theorem pairwiseDiff_shift_invariant :
     forall (z : Vec) (c : Z) (i j : nat),
       (i < length z)%nat ->
       (j < length z)%nat ->
@@ -71,7 +71,8 @@ Module RFC0014.
     unfold pairwiseDiff, shiftVec.
     rewrite (nth_indep (map (fun x => x + c) z) 0 ((fun x => x + c) 0)) at 1 by (rewrite length_map; exact Hi).
     rewrite (nth_indep (map (fun x => x + c) z) 0 ((fun x => x + c) 0)) at 1 by (rewrite length_map; exact Hj).
-    rewrite !map_nth.
+    rewrite (map_nth (fun x => x + c) z 0 i).
+    rewrite (map_nth (fun x => x + c) z 0 j).
     lia.
   Qed.
 
