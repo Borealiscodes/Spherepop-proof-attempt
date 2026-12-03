@@ -41,6 +41,7 @@ jobs:
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
       - name: Typecheck Pure-Init Lean Files (Zero Sorry Check)
         run: |
+          export PATH="$HOME/.elan/bin:$PATH"
           lean proofs/SpherepopObligations.lean
           lean RFC/RFC0014NonInjectivity.lean
           ! grep -rnE '\b(sorry|admit)\b' proofs/ RFC/*.lean
