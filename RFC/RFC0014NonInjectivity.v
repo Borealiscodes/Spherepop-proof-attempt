@@ -3,7 +3,7 @@
   Zero-Admitted Coq formalization of Black-Box Serving-Layer Non-Injectivity
   and Pre-Softmax Centered Log-Ratio (CLR) Difference Preservation.
 
-  Compiles standalone with `coqc coq/RFC0014NonInjectivity.v` (Coq standard library only).
+  Compiles standalone with `coqc RFC/RFC0014NonInjectivity.v` (Coq standard library only).
 *)
 
 Require Import Coq.ZArith.ZArith.
@@ -69,8 +69,8 @@ Module RFC0014.
   Proof.
     intros z c i j Hi Hj.
     unfold pairwiseDiff, shiftVec.
-    rewrite (nth_indep (map (fun x => x + c) z) 0 (0 + c)) by (rewrite map_length; exact Hi).
-    rewrite (nth_indep (map (fun x => x + c) z) 0 (0 + c)) by (rewrite map_length; exact Hj).
+    rewrite (nth_indep (map (fun x => x + c) z) 0 (0 + c)) at 1 by (rewrite length_map; exact Hi).
+    rewrite (nth_indep (map (fun x => x + c) z) 0 (0 + c)) at 1 by (rewrite length_map; exact Hj).
     rewrite !map_nth.
     lia.
   Qed.
