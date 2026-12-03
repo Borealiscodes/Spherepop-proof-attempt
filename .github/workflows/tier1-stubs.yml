@@ -29,7 +29,7 @@ jobs:
       - name: Run SPHIST/1 SHA-256 & Meld Auditor
         run: python3 scripts/verify_sphist_parity.py
 
-    lean4-pure-init:
+  lean4-pure-init:
     name: Lean 4 Pure-Init Stubs (No Mathlib)
     runs-on: ubuntu-latest
     timeout-minutes: 5
