@@ -69,8 +69,8 @@ Module RFC0014.
   Proof.
     intros z c i j Hi Hj.
     unfold pairwiseDiff, shiftVec.
-    rewrite (nth_indep (map (fun x => x + c) z) 0 (0 + c)) at 1 by (rewrite length_map; exact Hi).
-    rewrite (nth_indep (map (fun x => x + c) z) 0 (0 + c)) at 1 by (rewrite length_map; exact Hj).
+    rewrite (nth_indep (map (fun x => x + c) z) 0 ((fun x => x + c) 0)) at 1 by (rewrite length_map; exact Hi).
+    rewrite (nth_indep (map (fun x => x + c) z) 0 ((fun x => x + c) 0)) at 1 by (rewrite length_map; exact Hj).
     rewrite !map_nth.
     lia.
   Qed.
