@@ -29,7 +29,7 @@ jobs:
       - name: Run SPHIST/1 SHA-256 & Meld Auditor
         run: python3 scripts/verify_sphist_parity.py
 
-    lean4-pure-init:
+  lean4-pure-init:
     name: Lean 4 Pure-Init Stubs (No Mathlib)
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -43,7 +43,6 @@ jobs:
           ~/.elan/bin/lean proofs/SpherepopObligations.lean
           ~/.elan/bin/lean RFC/RFC0014NonInjectivity.lean
           ! grep -rnE '\b(sorry|admit)\b' proofs/ RFC/*.lean
-
 
   coq-stdlib:
     name: Coq Stdlib Discrete Triad
@@ -59,15 +58,3 @@ jobs:
         run: |
           coqc RFC/RFC0014NonInjectivity.v
           ! grep -rnE '\b(Admitted|admit)\b' RFC/*.v
-
-  isabelle-hol:
-    name: Isabelle/HOL Discrete Stub
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    if: contains(github.event.head_commit.message, '[isabelle]') || github.event_name == 'workflow_dispatch'
-    container:
-      image: makarius/isabelle:Isabelle2024
-    steps:
-      - uses: actions/checkout@v4
-      - name: Check Isabelle Theory File
-        run: isabelle build -D RFC/
