@@ -29,7 +29,7 @@ jobs:
       - name: Run SPHIST/1 SHA-256 & Meld Auditor
         run: python3 scripts/verify_sphist_parity.py
 
-  lean4-pure-init:
+    lean4-pure-init:
     name: Lean 4 Pure-Init Stubs (No Mathlib)
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -37,14 +37,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Lean 4 Toolchain (leanprover/lean4:v4.14.0)
         run: |
-          curl https://githubusercontent.com -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          curl -sSfL https://githubusercontent.com | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
       - name: Typecheck Pure-Init Lean Files (Zero Sorry Check)
         run: |
-          export PATH="$HOME/.elan/bin:$PATH"
-          lean proofs/SpherepopObligations.lean
-          lean RFC/RFC0014NonInjectivity.lean
+          ~/.elan/bin/lean proofs/SpherepopObligations.lean
+          ~/.elan/bin/lean RFC/RFC0014NonInjectivity.lean
           ! grep -rnE '\b(sorry|admit)\b' proofs/ RFC/*.lean
+
 
   coq-stdlib:
     name: Coq Stdlib Discrete Triad
