@@ -1,0 +1,73 @@
+name: Tier 1 — Lightweight Stubs & Parity Gate
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'scripts/**'
+      - 'proofs/**'
+      - 'RFC/**'
+      - '.github/workflows/tier1-stubs.yml'
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-parity:
+    name: Python SPHIST/1 Parity (Stdlib)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run SPHIST/1 SHA-256 & Meld Auditor
+        run: python3 scripts/verify_sphist_parity.py
+
+  lean4-pure-init:
+    name: Lean 4 Pure-Init Stubs (No Mathlib)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4 Toolchain (leanprover/lean4:v4.14.0)
+        run: |
+          curl https://githubusercontent.com -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Typecheck Pure-Init Lean Files (Zero Sorry Check)
+        run: |
+          lean proofs/SpherepopObligations.lean
+          lean RFC/RFC0014NonInjectivity.lean
+          ! grep -rnE '\b(sorry|admit)\b' proofs/ RFC/*.lean
+
+  coq-stdlib:
+    name: Coq Stdlib Discrete Triad
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Coq via APT (Fast Binary)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq coq
+      - name: Compile Coq Proof Stubs (Zero Admitted Check)
+        run: |
+          coqc RFC/RFC0014NonInjectivity.v
+          ! grep -rnE '\b(Admitted|admit)\b' RFC/*.v
+
+  isabelle-hol:
+    name: Isabelle/HOL Discrete Stub
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: contains(github.event.head_commit.message, '[isabelle]') || github.event_name == 'workflow_dispatch'
+    container:
+      image: makarius/isabelle:Isabelle2024
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Isabelle Theory File
+        run: isabelle build -D RFC/
