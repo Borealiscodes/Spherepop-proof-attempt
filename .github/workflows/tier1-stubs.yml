@@ -35,13 +35,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Install Lean 4 Toolchain (leanprover/lean4:v4.14.0)
+      - name: Install Lean 4 Binary (v4.14.0)
         run: |
-          curl -sSfL https://githubusercontent.com | sh -s -- -y --default-toolchain leanprover/lean4:v4.14.0
+          wget -q https://github.com
+          tar --use-compress-program=unzstd -xf lean-4.14.0-linux.tar.zst
+          sudo mv lean-4.14.0-linux /opt/lean4
       - name: Typecheck Pure-Init Lean Files (Zero Sorry Check)
         run: |
-          ~/.elan/bin/lean proofs/SpherepopObligations.lean
-          ~/.elan/bin/lean RFC/RFC0014NonInjectivity.lean
+          /opt/lean4/bin/lean proofs/SpherepopObligations.lean
+          /opt/lean4/bin/lean RFC/RFC0014NonInjectivity.lean
           ! grep -rnE '\b(sorry|admit)\b' proofs/ RFC/*.lean
 
   coq-stdlib:
