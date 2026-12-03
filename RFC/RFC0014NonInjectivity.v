@@ -5,7 +5,7 @@
 
   Compiles standalone with `coqc RFC/RFC0014NonInjectivity.v` (Coq standard library only).
 *)
-
+ 
 Require Import Coq.ZArith.ZArith.
 Require Import Coq.Lists.List.
 Require Import Coq.micromega.Lia.
